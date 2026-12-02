@@ -50,7 +50,6 @@ if ([...LINE].length < 1 || [...LINE].length > 160) {
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-chmodSync(outDir, 0o755);
 const entryPath = join(outDir, "entry.txt");
 writeFileSync(entryPath, LINE, "utf8");
 // The grader reads outputs as another user: the file must be world-readable
